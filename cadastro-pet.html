@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastrar Pet - Meu Pet Amigo</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        body { background: #f0f2f5; display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 20px; }
+        
+        .form-card {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 500px;
+        }
+
+        .form-header { text-align: center; margin-bottom: 30px; }
+        .form-header i { font-size: 3rem; color: #ff7675; margin-bottom: 10px; }
+        .form-header h2 { color: #2d3436; }
+
+        .input-group { margin-bottom: 20px; }
+        .input-group label { display: block; margin-bottom: 8px; font-weight: 600; font-size: 0.9rem; }
+        .input-group input, .input-group select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #f1f2f6;
+            border-radius: 10px;
+            outline: none;
+            transition: 0.3s;
+        }
+        .input-group input:focus { border-color: #ff7675; }
+
+        /* Estilo para o Temperamento */
+        .temperament-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        .temp-option {
+            flex: 1;
+            text-align: center;
+            padding: 10px;
+            border: 2px solid #f1f2f6;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            transition: 0.3s;
+        }
+        .temp-option:hover { border-color: #ff7675; }
+        
+        /* Botão Finalizar */
+        .btn-salvar {
+            width: 100%;
+            background: #ff7675;
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: 0.3s;
+        }
+        .btn-salvar:hover { background: #e66767; transform: translateY(-2px); }
+    </style>
+</head>
+<body>
+
+    <div class="form-card">
+        <div class="form-header">
+            <i class="fas fa-paw"></i>
+            <h2>Sobre o seu Pet</h2>
+            <p>Conte-nos um pouco sobre o seu amigo.</p>
+        </div>
+
+        <form action="agendamento.html">
+            <div class="input-group">
+                <label>Nome do Pet</label>
+                <input type="text" placeholder="Ex: Thor, Mel, Luna..." required>
+            </div>
+
+            <div class="input-group">
+                <label>Espécie</label>
+                <select required>
+                    <option value="">Selecione...</option>
+                    <option value="cao">Cão</option>
+                    <option value="gato">Gato</option>
+                    <option value="outro">Outro</option>
+                </select>
+            </div>
+
+            <div class="input-group">
+                <label>Raça / Porte</label>
+                <input type="text" placeholder="Ex: Golden Retriever, SRD..." required>
+            </div>
+
+            <div class="input-group">
+                <label>Temperamento</label>
+                <div class="temperament-group">
+                    <div class="temp-option" onclick="selectTemp(this)">Dócil</div>
+                    <div class="temp-option" onclick="selectTemp(this)">Agitado</div>
+                    <div class="temp-option" onclick="selectTemp(this)">Bravo</div>
+                </div>
+            </div>
+
+            <button type="submit" class="btn-salvar">Finalizar Cadastro</button>
+        </form>
+    </div>
+
+    <script>
+        function selectTemp(element) {
+            document.querySelectorAll('.temp-option').forEach(el => {
+                el.style.background = 'transparent';
+                el.style.color = '#2d3436';
+                el.style.borderColor = '#f1f2f6';
+            });
+            element.style.background = '#ff7675';
+            element.style.color = 'white';
+            element.style.borderColor = '#ff7675';
+        }
+    </script>
+</body>
+</html>
